@@ -38,6 +38,7 @@ import com.brian.chorebuddy.data.wattHoursForMonth
 import com.brian.chorebuddy.ui.components.ApplianceDonut
 import com.brian.chorebuddy.ui.theme.AppliancePalette
 import com.brian.chorebuddy.viewmodel.HomeViewModel
+import com.brian.chorebuddy.update.UpdateSection
 import com.brian.chorebuddy.widget.LaundryWidgetReceiver
 import java.text.DateFormat
 import java.time.LocalDate
@@ -172,6 +173,8 @@ fun HomeScreen(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+
+        UpdateSection()
     }
 }
 

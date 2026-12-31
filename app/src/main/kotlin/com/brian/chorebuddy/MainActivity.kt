@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import com.brian.chorebuddy.navigation.AppNavHost
 import com.brian.chorebuddy.ui.theme.ChoreBuddyTheme
+import com.brian.chorebuddy.update.AutoUpdatePrompt
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -21,6 +22,7 @@ class MainActivity : ComponentActivity() {
                     color = MaterialTheme.colorScheme.background,
                 ) {
                     AppNavHost(navController = rememberNavController())
+                    AutoUpdatePrompt()
                 }
             }
         }

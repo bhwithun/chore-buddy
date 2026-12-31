@@ -22,6 +22,7 @@ com.brian.chorebuddy/
 ├── viewmodel/
 ├── widget/         # Glance widget + bitmap donuts
 ├── work/           # 10-minute LG alarm, local countdown between checks
+├── update/         # GitHub release checks and in-app APK install
 └── util/
 ```
 
@@ -46,3 +47,7 @@ Automatic refresh is `RefreshPlan` plus an exact alarm (`RefreshScheduler`). Win
 ## Theme
 
 Dark-only. Wash `#5B8CFF`, dry `#E6A15C`, dishes `#3ECFB2`. Idle rings and labels stay gray.
+
+## Updates
+
+`update/` follows Wayward Sun: latest GitHub release of `bhwithun/chore-buddy`, checked when the app starts (at most daily) or with **Check for updates**. After an update, `UpdateReplacedReceiver` restores widget refresh alarms. See README for the release process.

@@ -27,3 +27,35 @@ From 8:00 a.m. to midnight, the phone asks LG every 10 minutes while Chore Buddy
 ```
 
 Package: `com.brian.chorebuddy`. Kotlin, Jetpack Compose, Material 3, Glance, WorkManager, DataStore. Bootstrapped from the sibling `_template` project.
+
+
+## Updates
+
+Chore Buddy updates itself the same way Wayward Sun does. When you open the app or return to it, it checks the latest release at
+`GET https://api.github.com/repos/bhwithun/chore-buddy/releases/latest`, at most once every 24 hours. No sign-in or token is needed because the repository is public.
+
+If the release tag is a newer version, a dialog offers **Install** or **Later**. **Later** stops automatic prompts for that version. You can still check at any time with **Check for updates** at the bottom of the home screen.
+
+**Install** downloads the release's APK into the app cache and checks that it is `com.brian.chorebuddy` with a higher `versionCode`. It then opens Android's install prompt. Confirm there to update; your LG token, settings, and widgets are kept. The first time, Android opens a settings screen where you allow Chore Buddy to install unknown apps. After allowing it, go back and tap **Check for updates**, then **Install** again. Over ADB, you can allow it in advance:
+
+```sh
+adb shell appops set com.brian.chorebuddy REQUEST_INSTALL_PACKAGES allow
+```
+
+## Publishing a release
+
+1. Increase `versionCode` and set a higher `versionName` in `app/build.gradle.kts`. Commit and push to `main`.
+2. Build on the machine that holds the original signing key, `~/.android/debug.keystore`:
+   ```sh
+   ./gradlew testDebugUnitTest assembleRelease
+   ```
+3. Verify `app/build/outputs/apk/release/app-release.apk` with `apksigner verify --print-certs`. The certificate SHA-256 must be
+   `5e52854008a4ed6664c2302208b1b219ec30f953f147193ea9ae8408fa73805c`.
+   Android refuses to update an installed app with a different key. Back up this keystore and never commit it.
+4. Publish the APK, using the version from step 1:
+   ```sh
+   cp app/build/outputs/apk/release/app-release.apk chore-buddy-1.1.0.apk
+   gh release create v1.1.0 chore-buddy-1.1.0.apk -R bhwithun/chore-buddy --title "Chore Buddy 1.1.0" --notes "..."
+   ```
+   Publish it as a normal (not draft or prerelease) release and mark it as the latest. Attach a single APK.
+5. Check that `https://api.github.com/repos/bhwithun/chore-buddy/releases/latest` shows the new tag.
